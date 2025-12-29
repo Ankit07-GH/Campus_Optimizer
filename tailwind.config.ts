@@ -80,10 +80,42 @@ export default {
             height: "0",
           },
         },
+        "fade-in": {
+          from: { opacity: "0" },
+          to: { opacity: "1" },
+        },
+        "slide-in-up": {
+          from: {
+            transform: "translateY(20px)",
+            opacity: "0",
+          },
+          to: {
+            transform: "translateY(0)",
+            opacity: "1",
+          },
+        },
+        "slide-in-down": {
+          from: {
+            transform: "translateY(-20px)",
+            opacity: "0",
+          },
+          to: {
+            transform: "translateY(0)",
+            opacity: "1",
+          },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "fade-in": "fade-in 0.3s ease-out",
+        "slide-in-up": "slide-in-up 0.4s ease-out",
+        "slide-in-down": "slide-in-down 0.4s ease-out",
+      },
+      boxShadow: {
+        "soft": "0 2px 12px rgba(0, 0, 0, 0.08)",
+        "medium": "0 4px 20px rgba(0, 0, 0, 0.12)",
+        "lg-custom": "0 10px 40px rgba(0, 0, 0, 0.16)",
       },
     },
   },
