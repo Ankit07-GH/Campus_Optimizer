@@ -33,15 +33,10 @@ export default function Home() {
           <p className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto">
             Streamline classroom scheduling, equipment allocation, and faculty availability with our intelligent campus resource optimizer. Save time, eliminate conflicts, and maximize efficiency.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+          <div className="flex justify-center pt-4">
             <Link to="/signup">
-              <Button size="lg" className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-white shadow-lg">
+              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white shadow-lg px-8">
                 Get Started Now
-              </Button>
-            </Link>
-            <Link to="/login">
-              <Button size="lg" variant="outline" className="w-full sm:w-auto border-slate-300">
-                I Already Have an Account
               </Button>
             </Link>
           </div>
