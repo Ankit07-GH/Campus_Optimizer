@@ -116,15 +116,10 @@ export default function Home() {
         <div className="max-w-2xl mx-auto space-y-6">
           <h3 className="text-3xl md:text-4xl font-bold text-slate-900">Ready to Transform Your Campus?</h3>
           <p className="text-lg text-slate-600">Join institutions already using CampusHub to streamline their resource management.</p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex justify-center">
             <Link to="/signup">
-              <Button size="lg" className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-white shadow-lg">
+              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white shadow-lg px-8">
                 Sign Up for Free
-              </Button>
-            </Link>
-            <Link to="/login">
-              <Button size="lg" variant="outline" className="w-full sm:w-auto border-slate-300">
-                Login
               </Button>
             </Link>
           </div>
