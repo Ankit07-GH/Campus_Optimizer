@@ -116,43 +116,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Features Section */}
-      <section className="px-6 lg:px-12 py-16 md:py-24 bg-gradient-to-br from-slate-900 to-slate-800 text-white">
-        <div className="max-w-4xl mx-auto">
-          <h3 className="text-3xl md:text-4xl font-bold text-center mb-12">Powerful Features</h3>
-          <div className="grid md:grid-cols-2 gap-8">
-            <div>
-              <h4 className="text-lg font-semibold mb-3 flex items-center gap-2">
-                <BarChart3 className="w-5 h-5 text-primary" />
-                Role-Based Access
-              </h4>
-              <p className="text-slate-300">Admins manage resources, Faculty book classes, Students view schedules and borrow books.</p>
-            </div>
-            <div>
-              <h4 className="text-lg font-semibold mb-3 flex items-center gap-2">
-                <Clock className="w-5 h-5 text-primary" />
-                9 AM - 5 PM Schedule
-              </h4>
-              <p className="text-slate-300">All bookings automatically constrained to institutional hours. Book within working times.</p>
-            </div>
-            <div>
-              <h4 className="text-lg font-semibold mb-3 flex items-center gap-2">
-                <AlertCircle className="w-5 h-5 text-primary" />
-                Conflict Prevention
-              </h4>
-              <p className="text-slate-300">Smart algorithms detect overlapping bookings in real-time, preventing any scheduling conflicts.</p>
-            </div>
-            <div>
-              <h4 className="text-lg font-semibold mb-3 flex items-center gap-2">
-                <Users className="w-5 h-5 text-primary" />
-                Faculty Availability
-              </h4>
-              <p className="text-slate-300">Automatic availability updates when faculty books classes. See busy vs idle hours instantly.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* CTA Section */}
       <section className="px-6 lg:px-12 py-16 md:py-20 text-center">
         <div className="max-w-2xl mx-auto space-y-6">
