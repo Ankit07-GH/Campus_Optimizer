@@ -6,18 +6,10 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50">
       {/* Navigation */}
-      <nav className="flex items-center justify-between px-6 lg:px-12 py-4 md:py-6 border-b border-slate-200">
+      <nav className="flex items-center justify-start px-6 lg:px-12 py-4 md:py-6 border-b border-slate-200">
         <div className="flex items-center gap-2">
           <BookOpen className="w-7 h-7 text-primary" />
           <h1 className="text-2xl font-bold text-slate-900">CampusHub</h1>
-        </div>
-        <div className="flex gap-3">
-          <Link to="/login">
-            <Button variant="ghost" className="text-slate-700">Login</Button>
-          </Link>
-          <Link to="/signup">
-            <Button className="bg-primary hover:bg-primary/90">Sign Up</Button>
-          </Link>
         </div>
       </nav>
 
