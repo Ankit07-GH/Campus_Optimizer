@@ -1,15 +1,23 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { CheckCircle2, BarChart3, AlertCircle, Users, BookOpen, Clock } from 'lucide-react';
+import { CheckCircle2, AlertCircle, Users, BookOpen, Clock } from 'lucide-react';
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50">
       {/* Navigation */}
-      <nav className="flex items-center justify-start px-6 lg:px-12 py-4 md:py-6 border-b border-slate-200">
+      <nav className="flex items-center justify-between px-6 lg:px-12 py-4 md:py-6 border-b border-slate-200">
         <div className="flex items-center gap-2">
           <BookOpen className="w-7 h-7 text-primary" />
           <h1 className="text-2xl font-bold text-slate-900">CampusHub</h1>
+        </div>
+        <div className="flex gap-3">
+          <Link to="/login">
+            <Button variant="ghost" className="text-slate-700 hover:text-slate-900">Login</Button>
+          </Link>
+          <Link to="/signup">
+            <Button className="bg-primary hover:bg-primary/90">Sign Up</Button>
+          </Link>
         </div>
       </nav>
 
@@ -27,7 +35,7 @@ export default function Home() {
           </p>
           <div className="flex justify-center pt-4">
             <Link to="/signup">
-              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white shadow-lg px-8">
+              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white shadow-lg px-8 py-3 text-lg">
                 Get Started Now
               </Button>
             </Link>
@@ -104,13 +112,13 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="px-6 lg:px-12 py-16 md:py-20 text-center">
+      <section className="px-6 lg:px-12 py-16 md:py-20 text-center bg-gradient-to-br from-blue-50 to-slate-50">
         <div className="max-w-2xl mx-auto space-y-6">
           <h3 className="text-3xl md:text-4xl font-bold text-slate-900">Ready to Transform Your Campus?</h3>
           <p className="text-lg text-slate-600">Join institutions already using CampusHub to streamline their resource management.</p>
           <div className="flex justify-center">
             <Link to="/signup">
-              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white shadow-lg px-8">
+              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white shadow-lg px-8 py-3 text-lg">
                 Sign Up for Free
               </Button>
             </Link>
