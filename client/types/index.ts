@@ -18,6 +18,7 @@ export interface Resource {
   name: string;
   type: ResourceType;
   description: string;
+  department?: string;
   capacity?: number;
   location?: string;
   availableFrom?: number; // hour 0-23
