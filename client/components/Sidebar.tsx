@@ -6,7 +6,6 @@ import {
   BookMarked,
   Package,
   BarChart3,
-  Settings,
   Users,
   Clock,
   Accessibility,
@@ -55,12 +54,6 @@ const navItems: NavItem[] = [
     href: '/admin/resources',
     icon: <Users className="w-5 h-5" />,
     roles: ['admin'],
-  },
-  {
-    label: 'Settings',
-    href: '/settings',
-    icon: <Settings className="w-5 h-5" />,
-    roles: ['admin', 'faculty', 'student'],
   },
 ];
 

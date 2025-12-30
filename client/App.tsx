@@ -18,7 +18,6 @@ import Signup from "./pages/Signup";
 import Dashboard from "./pages/Dashboard";
 import MyBookings from "./pages/MyBookings";
 import Resources from "./pages/Resources";
-import Settings from "./pages/Settings";
 import Reports from "./pages/Reports";
 import AvailabilityManagement from "./pages/AvailabilityManagement";
 import AdminManagement from "./pages/AdminManagement";
@@ -90,16 +89,6 @@ const AppRoutes = () => (
         <ProtectedRoute>
           <AuthenticatedLayout>
             <Resources />
-          </AuthenticatedLayout>
-        </ProtectedRoute>
-      }
-    />
-    <Route
-      path="/settings"
-      element={
-        <ProtectedRoute>
-          <AuthenticatedLayout>
-            <Settings />
           </AuthenticatedLayout>
         </ProtectedRoute>
       }
