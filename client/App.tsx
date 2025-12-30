@@ -96,6 +96,46 @@ const AppRoutes = () => (
         </ProtectedRoute>
       }
     />
+    <Route
+      path="/settings"
+      element={
+        <ProtectedRoute>
+          <AuthenticatedLayout>
+            <Settings />
+          </AuthenticatedLayout>
+        </ProtectedRoute>
+      }
+    />
+    <Route
+      path="/reports"
+      element={
+        <ProtectedRoute>
+          <AuthenticatedLayout>
+            <Reports />
+          </AuthenticatedLayout>
+        </ProtectedRoute>
+      }
+    />
+    <Route
+      path="/availability"
+      element={
+        <ProtectedRoute>
+          <AuthenticatedLayout>
+            <AvailabilityManagement />
+          </AuthenticatedLayout>
+        </ProtectedRoute>
+      }
+    />
+    <Route
+      path="/admin/resources"
+      element={
+        <ProtectedRoute>
+          <AuthenticatedLayout>
+            <AdminManagement />
+          </AuthenticatedLayout>
+        </ProtectedRoute>
+      }
+    />
 
     {/* Catch-all */}
     <Route path="*" element={<NotFound />} />
