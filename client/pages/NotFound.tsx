@@ -35,13 +35,16 @@ const NotFound = () => {
             Page Not Found
           </h1>
           <p className="text-lg text-slate-600">
-            Sorry, we couldn't find the page you're looking for. It might have been moved or deleted.
+            Sorry, we couldn't find the page you're looking for. It might have
+            been moved or deleted.
           </p>
         </div>
 
         {/* Suggestions */}
         <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 space-y-3">
-          <p className="text-sm font-medium text-slate-900">Here are some helpful links:</p>
+          <p className="text-sm font-medium text-slate-900">
+            Here are some helpful links:
+          </p>
           <ul className="space-y-2 text-sm text-slate-600">
             <li>• Check the URL for typos</li>
             <li>• Return to the home page</li>
@@ -58,7 +61,10 @@ const NotFound = () => {
             </Button>
           </Link>
           <Link to="/dashboard">
-            <Button variant="outline" className="w-full border-slate-300 flex gap-2">
+            <Button
+              variant="outline"
+              className="w-full border-slate-300 flex gap-2"
+            >
               <ArrowLeft className="w-4 h-4" />
               Go to Dashboard
             </Button>

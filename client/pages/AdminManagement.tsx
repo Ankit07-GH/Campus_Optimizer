@@ -1,42 +1,57 @@
-import { useState } from 'react';
-import { useAuth } from '@/hooks/useAuth';
-import { useResources } from '@/hooks/useResources';
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Trash2, Edit2, Plus, AlertCircle } from 'lucide-react';
-import { Resource, ResourceType } from '@/types';
+import { useState } from "react";
+import { useAuth } from "@/hooks/useAuth";
+import { useResources } from "@/hooks/useResources";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Trash2, Edit2, Plus, AlertCircle } from "lucide-react";
+import { Resource, ResourceType } from "@/types";
 
 export default function AdminManagement() {
   const { user } = useAuth();
-  const { resources, addResource, updateResource, deleteResource } = useResources();
+  const { resources, addResource, updateResource, deleteResource } =
+    useResources();
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [deleteId, setDeleteId] = useState<string | null>(null);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [message, setMessage] = useState('');
+  const [searchTerm, setSearchTerm] = useState("");
+  const [message, setMessage] = useState("");
 
   const [formData, setFormData] = useState({
-    name: '',
-    type: 'classroom' as ResourceType,
-    description: '',
-    capacity: '',
-    location: '',
+    name: "",
+    type: "classroom" as ResourceType,
+    description: "",
+    capacity: "",
+    location: "",
   });
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
   };
 
   const handleSelectChange = (name: string, value: string) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
@@ -44,7 +59,7 @@ export default function AdminManagement() {
 
   const handleAddResource = () => {
     if (!formData.name || !formData.type) {
-      setMessage('Please fill in all required fields');
+      setMessage("Please fill in all required fields");
       return;
     }
 
@@ -57,46 +72,47 @@ export default function AdminManagement() {
     });
 
     setFormData({
-      name: '',
-      type: 'classroom',
-      description: '',
-      capacity: '',
-      location: '',
+      name: "",
+      type: "classroom",
+      description: "",
+      capacity: "",
+      location: "",
     });
     setIsAddOpen(false);
-    setMessage('Resource added successfully!');
-    setTimeout(() => setMessage(''), 3000);
+    setMessage("Resource added successfully!");
+    setTimeout(() => setMessage(""), 3000);
   };
 
   const handleDeleteResource = (id: string) => {
     deleteResource(id);
     setDeleteId(null);
-    setMessage('Resource deleted successfully!');
-    setTimeout(() => setMessage(''), 3000);
+    setMessage("Resource deleted successfully!");
+    setTimeout(() => setMessage(""), 3000);
   };
 
-  const filteredResources = resources.filter(r =>
-    r.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    r.description?.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredResources = resources.filter(
+    (r) =>
+      r.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      r.description?.toLowerCase().includes(searchTerm.toLowerCase()),
   );
 
   const getResourceIcon = (type: ResourceType) => {
     switch (type) {
-      case 'classroom':
-        return '📚';
-      case 'equipment':
-        return '🖥️';
-      case 'book':
-        return '📖';
-      case 'faculty_hours':
-        return '👨‍🏫';
+      case "classroom":
+        return "📚";
+      case "equipment":
+        return "🖥️";
+      case "book":
+        return "📖";
+      case "faculty_hours":
+        return "👨‍🏫";
       default:
-        return '📦';
+        return "📦";
     }
   };
 
   // Ensure user is admin
-  if (user?.role !== 'admin') {
+  if (user?.role !== "admin") {
     return (
       <div className="text-center py-12">
         <p className="text-slate-600">You don't have access to this page.</p>
@@ -104,18 +120,22 @@ export default function AdminManagement() {
     );
   }
 
-  const classrooms = filteredResources.filter(r => r.type === 'classroom');
-  const equipment = filteredResources.filter(r => r.type === 'equipment');
-  const books = filteredResources.filter(r => r.type === 'book');
-  const faculty = filteredResources.filter(r => r.type === 'faculty_hours');
+  const classrooms = filteredResources.filter((r) => r.type === "classroom");
+  const equipment = filteredResources.filter((r) => r.type === "equipment");
+  const books = filteredResources.filter((r) => r.type === "book");
+  const faculty = filteredResources.filter((r) => r.type === "faculty_hours");
 
   return (
     <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl md:text-4xl font-bold text-slate-900">Resource Management</h1>
-          <p className="text-slate-600 mt-2">Add, edit, and manage campus resources</p>
+          <h1 className="text-3xl md:text-4xl font-bold text-slate-900">
+            Resource Management
+          </h1>
+          <p className="text-slate-600 mt-2">
+            Add, edit, and manage campus resources
+          </p>
         </div>
         <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
           <DialogTrigger asChild>
@@ -150,7 +170,10 @@ export default function AdminManagement() {
 
               <div className="space-y-2">
                 <Label htmlFor="type">Type *</Label>
-                <Select value={formData.type} onValueChange={(value) => handleSelectChange('type', value)}>
+                <Select
+                  value={formData.type}
+                  onValueChange={(value) => handleSelectChange("type", value)}
+                >
                   <SelectTrigger id="type">
                     <SelectValue />
                   </SelectTrigger>
@@ -197,7 +220,10 @@ export default function AdminManagement() {
                 />
               </div>
 
-              <Button onClick={handleAddResource} className="w-full bg-primary hover:bg-primary/90">
+              <Button
+                onClick={handleAddResource}
+                className="w-full bg-primary hover:bg-primary/90"
+              >
                 Add Resource
               </Button>
             </div>
@@ -228,8 +254,12 @@ export default function AdminManagement() {
       {/* Tabs */}
       <Tabs defaultValue="classrooms" className="w-full">
         <TabsList className="grid w-full grid-cols-4">
-          <TabsTrigger value="classrooms">Classrooms ({classrooms.length})</TabsTrigger>
-          <TabsTrigger value="equipment">Equipment ({equipment.length})</TabsTrigger>
+          <TabsTrigger value="classrooms">
+            Classrooms ({classrooms.length})
+          </TabsTrigger>
+          <TabsTrigger value="equipment">
+            Equipment ({equipment.length})
+          </TabsTrigger>
           <TabsTrigger value="books">Books ({books.length})</TabsTrigger>
           <TabsTrigger value="faculty">Faculty ({faculty.length})</TabsTrigger>
         </TabsList>
@@ -346,10 +376,14 @@ function ResourceCard({
           <span className="text-3xl">{icon}</span>
           <div className="flex-1">
             <h3 className="font-bold text-slate-900">{resource.name}</h3>
-            <p className="text-sm text-slate-600 mt-1">{resource.description}</p>
+            <p className="text-sm text-slate-600 mt-1">
+              {resource.description}
+            </p>
             <div className="flex flex-wrap gap-4 mt-3 text-sm text-slate-600">
               {resource.location && <span>📍 {resource.location}</span>}
-              {resource.capacity && <span>👥 Capacity: {resource.capacity}</span>}
+              {resource.capacity && (
+                <span>👥 Capacity: {resource.capacity}</span>
+              )}
             </div>
           </div>
         </div>
@@ -369,11 +403,7 @@ function ResourceCard({
                 >
                   Confirm
                 </Button>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => onDelete()}
-                >
+                <Button size="sm" variant="outline" onClick={() => onDelete()}>
                   Cancel
                 </Button>
               </div>

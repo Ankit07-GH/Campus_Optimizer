@@ -1,20 +1,20 @@
-import { useState } from 'react';
-import { useAuth } from '@/hooks/useAuth';
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Switch } from '@/components/ui/switch';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { User, Bell, Lock, Download, LogOut } from 'lucide-react';
+import { useState } from "react";
+import { useAuth } from "@/hooks/useAuth";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { User, Bell, Lock, Download, LogOut } from "lucide-react";
 
 export default function Settings() {
   const { user, logout } = useAuth();
   const [saved, setSaved] = useState(false);
   const [formData, setFormData] = useState({
-    name: user?.name || '',
-    email: user?.email || '',
-    department: user?.department || '',
+    name: user?.name || "",
+    email: user?.email || "",
+    department: user?.department || "",
   });
   const [notifications, setNotifications] = useState({
     bookingConfirmation: true,
@@ -25,14 +25,14 @@ export default function Settings() {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
   };
 
   const handleNotificationChange = (key: string) => {
-    setNotifications(prev => ({
+    setNotifications((prev) => ({
       ...prev,
       [key]: !prev[key],
     }));
@@ -45,22 +45,28 @@ export default function Settings() {
 
   const handleLogout = () => {
     logout();
-    window.location.href = '/';
+    window.location.href = "/";
   };
 
   return (
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-3xl md:text-4xl font-bold text-slate-900">Settings</h1>
-        <p className="text-slate-600 mt-2">Manage your profile and preferences</p>
+        <h1 className="text-3xl md:text-4xl font-bold text-slate-900">
+          Settings
+        </h1>
+        <p className="text-slate-600 mt-2">
+          Manage your profile and preferences
+        </p>
       </div>
 
       {/* Success Message */}
       {saved && (
         <div className="p-4 rounded-lg bg-green-50 border border-green-200 flex gap-3 animate-slide-in-down">
           <div className="text-green-600">✓</div>
-          <p className="text-sm text-green-600 font-medium">Settings saved successfully!</p>
+          <p className="text-sm text-green-600 font-medium">
+            Settings saved successfully!
+          </p>
         </div>
       )}
 
@@ -82,8 +88,12 @@ export default function Settings() {
                   {user?.name.charAt(0).toUpperCase()}
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-slate-900">{user?.name}</h2>
-                  <p className="text-slate-600 capitalize text-sm">{user?.role}</p>
+                  <h2 className="text-xl font-bold text-slate-900">
+                    {user?.name}
+                  </h2>
+                  <p className="text-slate-600 capitalize text-sm">
+                    {user?.role}
+                  </p>
                 </div>
               </div>
 
@@ -112,7 +122,7 @@ export default function Settings() {
                   />
                 </div>
 
-                {user?.role === 'faculty' && (
+                {user?.role === "faculty" && (
                   <div className="space-y-2">
                     <Label htmlFor="department">Department</Label>
                     <Input
@@ -127,7 +137,10 @@ export default function Settings() {
                 )}
 
                 <div className="pt-4">
-                  <Button onClick={handleSave} className="bg-primary hover:bg-primary/90">
+                  <Button
+                    onClick={handleSave}
+                    className="bg-primary hover:bg-primary/90"
+                  >
                     Save Changes
                   </Button>
                 </div>
@@ -146,11 +159,15 @@ export default function Settings() {
                     <Bell className="w-5 h-5" />
                     Booking Confirmations
                   </h3>
-                  <p className="text-sm text-slate-600 mt-1">Receive emails when bookings are confirmed</p>
+                  <p className="text-sm text-slate-600 mt-1">
+                    Receive emails when bookings are confirmed
+                  </p>
                 </div>
                 <Switch
                   checked={notifications.bookingConfirmation}
-                  onCheckedChange={() => handleNotificationChange('bookingConfirmation')}
+                  onCheckedChange={() =>
+                    handleNotificationChange("bookingConfirmation")
+                  }
                 />
               </div>
 
@@ -162,11 +179,15 @@ export default function Settings() {
                     <Bell className="w-5 h-5" />
                     Cancellation Alerts
                   </h3>
-                  <p className="text-sm text-slate-600 mt-1">Get notified when bookings are cancelled</p>
+                  <p className="text-sm text-slate-600 mt-1">
+                    Get notified when bookings are cancelled
+                  </p>
                 </div>
                 <Switch
                   checked={notifications.cancellationAlert}
-                  onCheckedChange={() => handleNotificationChange('cancellationAlert')}
+                  onCheckedChange={() =>
+                    handleNotificationChange("cancellationAlert")
+                  }
                 />
               </div>
 
@@ -178,11 +199,15 @@ export default function Settings() {
                     <Bell className="w-5 h-5" />
                     Weekly Reports
                   </h3>
-                  <p className="text-sm text-slate-600 mt-1">Receive weekly usage and analytics reports</p>
+                  <p className="text-sm text-slate-600 mt-1">
+                    Receive weekly usage and analytics reports
+                  </p>
                 </div>
                 <Switch
                   checked={notifications.weeklyReport}
-                  onCheckedChange={() => handleNotificationChange('weeklyReport')}
+                  onCheckedChange={() =>
+                    handleNotificationChange("weeklyReport")
+                  }
                 />
               </div>
 
@@ -194,16 +219,23 @@ export default function Settings() {
                     <Bell className="w-5 h-5" />
                     System Updates
                   </h3>
-                  <p className="text-sm text-slate-600 mt-1">Be notified about system maintenance and updates</p>
+                  <p className="text-sm text-slate-600 mt-1">
+                    Be notified about system maintenance and updates
+                  </p>
                 </div>
                 <Switch
                   checked={notifications.systemUpdates}
-                  onCheckedChange={() => handleNotificationChange('systemUpdates')}
+                  onCheckedChange={() =>
+                    handleNotificationChange("systemUpdates")
+                  }
                 />
               </div>
 
               <div className="pt-4">
-                <Button onClick={handleSave} className="bg-primary hover:bg-primary/90">
+                <Button
+                  onClick={handleSave}
+                  className="bg-primary hover:bg-primary/90"
+                >
                   Save Preferences
                 </Button>
               </div>
@@ -234,7 +266,9 @@ export default function Settings() {
                   <Download className="w-5 h-5" />
                   Data & Privacy
                 </h3>
-                <p className="text-sm text-slate-600 mb-4">Download your data or delete your account</p>
+                <p className="text-sm text-slate-600 mb-4">
+                  Download your data or delete your account
+                </p>
                 <div className="flex gap-3">
                   <Button variant="outline" className="border-slate-200">
                     Download My Data

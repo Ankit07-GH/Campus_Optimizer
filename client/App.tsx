@@ -48,9 +48,7 @@ function AuthenticatedLayout({ children }: { children: React.ReactNode }) {
       <div className="flex flex-1">
         <Sidebar />
         <main className="flex-1 overflow-auto">
-          <div className="p-6 lg:p-8">
-            {children}
-          </div>
+          <div className="p-6 lg:p-8">{children}</div>
           <MobileNav />
         </main>
       </div>
